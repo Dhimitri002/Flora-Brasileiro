@@ -1,0 +1,8 @@
+-r base.txt
+-r voice.txt
+-r discord.txt
+-r google.txt
+-r browser.txt
+-r vision.txt
+-r ui.txt
+-r windows.txt

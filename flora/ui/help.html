@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flora — Central de Ajuda · Loborgy Studios</title>
+<style>
+:root{--bg:#0a0a10;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--text:#ecebf6;--mut:#a9a6c4;--acc:#a78bfa;--acc2:#f472b6;--grad:linear-gradient(135deg,#a78bfa,#f472b6)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.6 system-ui,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(600px 400px at 20% 20%,rgba(167,139,250,.18),transparent 70%),radial-gradient(600px 420px at 80% 75%,rgba(244,114,182,.14),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,4%,0) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 30px;text-align:center}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;background:var(--grad);display:grid;place-items:center;box-shadow:0 14px 50px rgba(167,139,250,.45);animation:floaty 5s ease-in-out infinite}
+.logo svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:.5px;animation:rise .7s both}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:8px 0 22px;animation:rise .7s .1s both}
+.search{max-width:560px;margin:0 auto;position:relative;animation:rise .7s .2s both}
+.search input{width:100%;padding:15px 18px 15px 46px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font-size:16px;outline:none;transition:.2s;backdrop-filter:blur(10px)}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:34px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px);transition:.25s;animation:rise .6s both}
+.card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.5);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:500}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px;position:sticky;top:0;padding:10px 0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent)}
+nav.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);text-decoration:none;font-size:14px;transition:.2s}
+nav.tabs a:hover,nav.tabs a.on{color:#fff;border-color:var(--acc);background:rgba(167,139,250,.18)}
+section{margin:34px 0;scroll-margin-top:70px}section>h2{font-size:22px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden;transition:.2s}
+details[open]{border-color:rgba(167,139,250,.45)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"＋";color:var(--acc);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
+summary::-webkit-details-marker{display:none}
+.body{padding:0 16px 16px;color:#d6d4ea;animation:rise .35s both}
+.body code,code{background:rgba(0,0,0,.4);padding:2px 7px;border-radius:7px;font-size:13px;color:#ffd7ef}
+.body a{color:var(--acc2)}.body ul{padding-left:20px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.keys td:first-child{white-space:nowrap;font-weight:600}
+.note{border-left:3px solid var(--acc2);background:rgba(244,114,182,.08);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0;color:#f3d8ea}
+footer{text-align:center;color:var(--mut);padding:40px 0 60px;font-size:13px;border-top:1px solid var(--line);margin-top:50px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 7c0-3 2-5 4-5 0 3-1 5-4 5Zm0 0c0-3-2-5-4-5 0 3 1 5 4 5Zm0 0c3 0 5 2 5 4-3 0-5-1-5-4Zm0 0c-3 0-5 2-5 4 3 0 5-1 5-4Zm0 0v13"/></svg></div>
+  <h1>Central de ajuda da <span>Flora</span></h1>
+  <p class="sub">Perguntas frequentes, chaves de API, comandos de voz e suporte — um produto Loborgy Studios</p>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Pesquise: voz, chave, atualização, HomeKit…" autocomplete="off"></div>
+</header>
+
+<div class="cards">
+  <div class="card" style="animation-delay:.05s"><h3>💬 WhatsApp</h3><p>Fale direto com o suporte.</p><a class="btn" href="https://wa.me/5587981202803" target="_blank" rel="noopener">(87) 98120-2803</a></div>
+  <div class="card" style="animation-delay:.12s"><h3>🎮 Discord</h3><p>Chame no privado: <code>0tiltz0</code></p><a class="btn ghost" href="https://discord.com/users/0tiltz0" target="_blank" rel="noopener">Abrir perfil</a></div>
+  <div class="card" style="animation-delay:.19s"><h3>🏠 Servidor da comunidade</h3><p>Dúvidas, novidades e testes.</p><a class="btn" href="https://discord.gg/fzqmr4JDj" target="_blank" rel="noopener">Entrar no servidor</a></div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <a href="#faq">Perguntas frequentes</a><a href="#chaves">Chaves (API)</a><a href="#voz">Comandos de voz</a><a href="#vtuber">VTuber e lives</a><a href="#personalizar">Personalização</a><a href="#atualizacoes">Atualizações</a><a href="#problemas">Problemas comuns</a><a href="#legal">Legal</a>
+</nav>
+
+<section id="faq"><h2>❓ Perguntas frequentes</h2>
+  <details><summary>O que é a Flora?</summary><div class="body">Uma companheira de IA que roda no seu PC: conversa por texto e voz, abre programas, pesquisa na internet, acompanha jogos, conversa no Discord, controla a casa inteligente e muito mais. Suas conversas e chaves ficam no seu computador.</div></details>
+  <details><summary>Preciso pagar alguma coisa?</summary><div class="body">A Flora usa serviços com camada gratuita (Groq, Gemini, OpenRouter, NVIDIA, voz da Microsoft etc.). Você usa as suas próprias chaves; os limites gratuitos pertencem a cada serviço.</div></details>
+  <details><summary>Preciso da internet?</summary><div class="body">Sim para a IA, a voz principal e as pesquisas. Sem internet ela ainda abre a interface e usa a voz do Windows como reserva.</div></details>
+  <details><summary>Meus dados vão para a Loborgy Studios?</summary><div class="body">Não automaticamente. O único envio opcional é o <b>diagnóstico</b> (versão, sistema e avisos/erros sem senhas), que só liga se você colar um convite e aceitar — e dá para desligar a qualquer momento. Leia a Política de Privacidade em Sobre e Legal, dentro do app.</div></details>
+  <details><summary>Como a Flora sabe quem é a minha família e amigos?</summary><div class="body">Na página <b>Pessoas</b> você cadastra nome, relação, aniversário, gostos e como ela deve tratar cada um. Também funciona pelo chat: “anota que a Ana adora girassol”. Esses dados ficam só no seu PC.</div></details>
+  <details><summary>Funciona no celular?</summary><div class="body">Sim: em <b>Celular e Rede</b> aparece um QR para abrir a Flora pelo navegador do celular (mesmo Wi-Fi). Com o login ligado, você digita a senha uma vez por dia também no celular.</div></details>
+  <details><summary>Posso parear com o HomeKit do iPhone?</summary><div class="body">Pode. Em <b>HomeKit (iPhone)</b> ligue a ponte, abra o app Casa no iPhone, toque em <code>+</code> → Adicionar acessório e escaneie o QR. Aparecem interruptores para ligar/desligar a escuta, modo jogo, silêncio e “bom dia”. Se o iPhone não achar, use <b>Liberar no firewall</b>.</div></details>
+</section>
+
+<section id="chaves"><h2>🔑 Onde pegar as chaves</h2>
+  <div class="note">Cole as chaves no app em <b>IA e Voz → Chaves</b> (ou Sistema). Elas ficam só no arquivo <code>.env</code> do seu PC. Nunca mande suas chaves para ninguém, nem para o suporte.</div>
+  <div class="card" style="animation:none"><table class="keys">
+    <tr><th>Serviço</th><th>Para quê</th><th>Onde conseguir (grátis)</th></tr>
+    <tr><td>Groq</td><td>IA rápida + reconhecimento de voz (principal)</td><td><a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></td></tr>
+    <tr><td>Google Gemini</td><td>IA, visão e imagens</td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></td></tr>
+    <tr><td>OpenRouter</td><td>Muitos modelos grátis</td><td><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></td></tr>
+    <tr><td>NVIDIA</td><td>Modelos grandes grátis</td><td><a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a> → escolha um modelo → Get API Key</td></tr>
+    <tr><td>Hugging Face</td><td>IA e imagens (FLUX)</td><td><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a></td></tr>
+    <tr><td>Together</td><td>Imagens FLUX grátis</td><td><a href="https://api.together.ai/settings/api-keys" target="_blank" rel="noopener">api.together.ai</a></td></tr>
+    <tr><td>Cloudflare</td><td>Imagens SDXL (precisa ID da conta + token Workers AI)</td><td><a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">dash.cloudflare.com</a></td></tr>
+    <tr><td>AI Horde</td><td>Imagens comunitárias (a chave é opcional; sem ela a fila é maior)</td><td><a href="https://aihorde.net/register" target="_blank" rel="noopener">aihorde.net/register</a></td></tr>
+    <tr><td>Pollinations</td><td>Imagens (chave opcional tira o limite de ritmo)</td><td><a href="https://enter.pollinations.ai" target="_blank" rel="noopener">enter.pollinations.ai</a></td></tr>
+    <tr><td>Discord (bot)</td><td>Flora no seu servidor</td><td><a href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers</a> → New Application → Bot → Reset Token</td></tr>
+    <tr><td>Giphy / Tenor</td><td>GIFs no Discord</td><td><a href="https://developers.giphy.com" target="_blank" rel="noopener">developers.giphy.com</a> · <a href="https://developers.google.com/tenor" target="_blank" rel="noopener">Tenor</a></td></tr>
+    <tr><td>Home Assistant</td><td>Casa inteligente / HomeKit</td><td>No seu HA: Perfil → Segurança → Tokens de acesso de longa duração</td></tr>
+  </table></div>
+  <details><summary>Google (Gmail e Agenda)</summary><div class="body">Na página Google do app há um passo a passo para criar as credenciais e entrar com a sua conta.</div></details>
+</section>
+
+<section id="voz"><h2>🎙️ Comandos de voz</h2>
+  <div class="body" style="padding:0 0 10px;color:var(--mut)">Diga <b>“Flora”</b> e o pedido (ou ligue a escuta contínua). Alguns exemplos que ela entende direto:</div>
+  <div class="card" style="animation:none"><table>
+    <tr><td>Programas</td><td>“abre o Chrome”, “abre o Spotify”, “fecha o Discord”</td></tr>
+    <tr><td>Som</td><td>“aumenta o volume”, “volume em 30”, “silencia”, “próxima música”</td></tr>
+    <tr><td>Tempo</td><td>“que horas são?”, “timer de 10 minutos”, “me lembra de beber água em 1 hora”, “pomodoro”</td></tr>
+    <tr><td>Clima e notícias</td><td>“como está o clima em Salvador?”, “vai chover amanhã?” (ela pesquisa na web)</td></tr>
+    <tr><td>Pesquisa</td><td>“pesquisa receita de bolo”, “quem foi Santos Dumont?”</td></tr>
+    <tr><td>Casa</td><td>“liga a luz da sala”, “apaga tudo”, “modo cinema”, “wake on lan no PC”</td></tr>
+    <tr><td>PC</td><td>“print da tela”, “minimiza tudo”, “modo escuro”, “o que está pesando o PC?”</td></tr>
+    <tr><td>Anotações</td><td>“anota que…”, “lembra que…”, “o que eu te pedi para lembrar?”</td></tr>
+    <tr><td>Imagens</td><td>“gera uma imagem de um gato astronauta”</td></tr>
+    <tr><td>Calada / ouvindo</td><td>“para de falar”, “fica quieta”, “pode falar”</td></tr>
+  </table></div>
+  <div class="note">Dica: fale pausado e perto do microfone. Se ela não escuta bem, rode <b>IA e Voz → Diagnóstico de voz</b>.</div>
+</section>
+
+<section id="vtuber"><h2>🎀 VTuber, lives e jogos</h2>
+  <details><summary>Dar um corpo de VTuber para a Flora</summary><div class="body">Instale o <b>VTube Studio</b> (Steam), abra, ative <b>Start API</b> (porta 8001) e carregue um modelo. Na Flora: página <b>Modelo VTuber</b> → ligar → permita o plugin no VTube Studio. A boca abre quando ela fala, o corpo se mexe, e dá para mapear expressões (feliz, raiva, amor…) e criar animações próprias.</div></details>
+  <details><summary>Deixar a personagem num canto da tela</summary><div class="body">Em <b>Modelo VTuber</b> escolha um dos 9 cantos, ou diga: “Flora, vai pro canto direito”.</div></details>
+  <details><summary>Fazer uma live com a Flora</summary><div class="body">Página <b>Palco (lives)</b>: copie o endereço e use como <b>Fonte de navegador</b> no OBS. Conecte o canal da Twitch (ou o vídeo do YouTube) para os comentários aparecerem; ela responde só conversando, sem acessar seu PC. Você aparece como lobo, alma, estrela ou neko.</div></details>
+  <details><summary>Ela precisa me interromper quando eu falo</summary><div class="body">Em <b>IA e Voz → Voz</b> deixe “Interromper quando eu falar” ligado e ajuste a sensibilidade. Use fones para evitar que ela escute a própria voz.</div></details>
+  <details><summary>A escuta (Groq) está falhando</summary><div class="body">A escuta agora tenta em cadeia: Gemini, Mistral, Cloudflare, Hugging Face, Deepgram, Groq e local. Cole pelo menos a chave do Gemini ou da Mistral.</div></details>
+  <details><summary>Jogar junto em qualquer jogo</summary><div class="body">Ligue o <b>Modo jogo</b>. Ela reconhece o jogo pela janela ativa, comenta a cena e guarda um diário da aventura. Peça “olha o minimapa”, “olha a vida” ou “me ajuda”.</div></details>
+  <details><summary>Gerar imagens sem filtro</summary><div class="body">Em <b>Imagens</b> marque “Modo sem filtro” e use o AI Horde, ou instale o Automatic1111/Forge com <code>--api</code> e use “Stable Diffusion no PC”. Use o botão Testar de cada gerador.</div></details>
+</section>
+
+<section id="personalizar"><h2>🎨 Personalização</h2>
+  <details><summary>Mudar a personalidade da Flora</summary><div class="body">Página <b>Persona</b>: escolha um estilo pronto (equilibrada, fofa, sarcástica, mordomo, gamer) e ajuste o nome, o papel e os traços.</div></details>
+  <details><summary>Trocar as cores do app e ligar/desligar animações</summary><div class="body">Página <b>Aparência</b>: 32 temas, 5 layouts de menu (lateral, compacto, flutuante, topo, dock), fonte, cantos, fundos animados e o botão de animações.</div></details>
+  <details><summary>Escolher a voz</summary><div class="body"><b>IA e Voz → Voz</b>: escolha a voz em português, velocidade e o motor (Edge, Google, voz do Windows).</div></details>
+  <details><summary>Qual gerador de imagens usar?</summary><div class="body">Página <b>Imagens</b>: Automático, Perchance, Pollinations, AI Horde, Together, Cloudflare ou Hugging Face. Cada serviço aplica as próprias regras de conteúdo.</div></details>
+  <details><summary>Proteger o app com senha</summary><div class="body">Página <b>Segurança</b>: crie uma senha; ela é pedida uma vez por dia e vale até a virada (horário configurável).</div></details>
+</section>
+
+<section id="atualizacoes"><h2>⬆️ Atualizações</h2>
+  <details open><summary>Como a Flora se atualiza?</summary><div class="body">Quem recebeu a Flora por convite recebe as atualizações <b>automaticamente</b>, direto do desenvolvedor, com assinatura digital: a Flora confere a assinatura antes de instalar e guarda um backup para voltar atrás se algo der errado. Atualizações marcadas como obrigatórias são instaladas ao abrir o app.</div></details>
+  <details><summary>Por que não posso instalar um .zip na mão?</summary><div class="body">Porque um zip de origem desconhecida pode conter código malicioso. Por segurança, quem recebe pelo canal oficial só aceita pacotes assinados.</div></details>
+  <details><summary>A atualização deu erro</summary><div class="body">Ela volta sozinha para a versão anterior. Abra o <b>Console</b>, rode <code>varredura</code> e envie o relatório pelo WhatsApp ou Discord.</div></details>
+</section>
+
+<section id="problemas"><h2>🛠️ Problemas comuns</h2>
+  <details><summary>Ela não fala</summary><div class="body"><ul><li>Abra <b>IA e Voz → Diagnóstico de voz</b> e rode o teste: ele mostra qual passo falhou e como resolver.</li><li>Confira a saída de áudio padrão e o volume do Windows.</li><li>Mantenha o pacote <code>edge-tts</code> atualizado (a Flora atualiza sozinha).</li><li>Sem internet, ela usa a voz do Windows.</li></ul></div></details>
+  <details><summary>Ela não me escuta direito</summary><div class="body"><ul><li>Rode o teste de microfone no Diagnóstico de voz.</li><li>Windows → Configurações → Privacidade → Microfone: permita apps de desktop.</li><li>Escolha o microfone certo e aumente o ganho em Som → Entrada.</li><li>Precisa de uma chave Groq para reconhecer a fala.</li></ul></div></details>
+  <details><summary>“Internal Server Error” ou “Nenhuma IA respondeu”</summary><div class="body">Quase sempre é limite gratuito, chave inválida ou falta de internet. Cadastre mais de um provedor em <b>IA e Voz</b> para ela alternar sozinha e rode a <code>varredura</code> no Console.</div></details>
+  <details><summary>Esqueci a senha</summary><div class="body">Feche a Flora e abra o arquivo <code>Flora_esqueci_senha.bat</code> na pasta de instalação (ou rode <code>python -m flora --reset-login</code>). Depois crie uma senha nova em Segurança. Suas conversas e chaves não são apagadas.</div></details>
+  <details><summary>O iPhone não encontra a ponte HomeKit</summary><div class="body">PC e iPhone no mesmo Wi-Fi; clique em <b>Liberar no firewall</b> e aceite a janela do Windows; se necessário use <b>Refazer pareamento</b>.</div></details>
+  <details><summary>O MCP não funciona</summary><div class="body">Na página MCP veja o estado de cada servidor; muitos precisam do Node.js ou do <code>uv</code>. Rode a <code>varredura</code> para ver o que está faltando.</div></details>
+  <details><summary>Como mando um relatório para o suporte?</summary><div class="body">No app: <b>Console → Rodar varredura → Baixar relatório</b>. O arquivo já sai sem senhas, e-mails e nome de usuário do Windows. Envie pelo WhatsApp ou Discord.</div></details>
+</section>
+
+<section id="legal"><h2>📄 Legal</h2>
+  <div class="body" style="padding:0">Termos de Uso e Política de Privacidade ficam em <b>Sobre e Legal</b>, dentro do app. Flora © 2026 Loborgy Studios — todos os direitos reservados.</div>
+</section>
+
+<footer>Flora · um produto <b>Loborgy Studios</b> · Suporte: WhatsApp (87) 98120-2803 · Discord <code>0tiltz0</code></footer>
+</div>
+<script>
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
+  document.querySelectorAll('details').forEach(d=>{const hit=!v||d.textContent.toLowerCase().includes(v);d.classList.toggle('hide',!hit);if(v&&hit)d.open=true});
+  document.querySelectorAll('section').forEach(s=>{const any=[...s.querySelectorAll('details')].some(d=>!d.classList.contains('hide'));const hasTable=s.querySelector('table');s.classList.toggle('hide',!!v&&!any&&!(hasTable&&s.textContent.toLowerCase().includes(v)))});});
+const links=[...document.querySelectorAll('#tabs a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

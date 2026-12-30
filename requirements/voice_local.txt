@@ -1,0 +1,2 @@
+# Opcional: Whisper offline. Precisa de Python 3.10-3.13 (onnxruntime nao tem pacote para versoes muito novas).
+faster-whisper>=1.0
